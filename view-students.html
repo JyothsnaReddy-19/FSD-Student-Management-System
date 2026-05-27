@@ -5,6 +5,64 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+<style>
+    body
+    {
+        text-align:center;
+    }
+    nav
+    {
+        background-color:black;
+         text-align:center;
+        padding:20px;
+        
+    }
+    nav a
+    {
+        color:white;
+        text-decoration:none;
+        margin-right:20px;
+        padding:15px;
+        text-decoration:underline;
+        text-decoration-color:yellowgreen;
+        
+    }
+    nav a:hover
+    {
+        color:yellowgreen;
+    }
+    h1
+    {
+        margin-top:20px;
+    }
+    table
+    {
+        margin:20px auto;
+        border-collapse:collapse;
+        width:80%;
+    }
+    th,td
+    {
+        /* border:1px solid black; */
+        padding:10px;
+        text-align:center;
+        
+    }
+    thead
+    {
+        background-color:rgb(93, 220, 236);
+        color:black
+
+    }
+    tbody tr:nth-child(even)
+    {
+        background-color:rgb(196, 241, 220);
+    }
+    tbody tr:nth-child(odd)
+    {
+        background-color:rgb(233, 182, 152);
+    }
+</style>
 <body>
     <nav>
         <a href="./dashboard.html">Dashboard</a>
@@ -13,24 +71,52 @@
         <a href="./logout.html">Logout</a>
     </nav>
     <h1>View Student details</h1>
-    <table border="1">
+    <table>
+        <thead>
+            <tr>
+                <th colspan="6">Student Records</th>
+            </tr>
+        </thead>
+        <tbody>
         <tr>
             <th>Name</th>
             <th>Roll Number</th>
             <th>CGPA</th>
             <th>Branch</th>
+            <th colspan="2">action</th>
             
         </tr>
         <tr>
             <td>Jyo</td>
             <td>101</td>
-            <td>90</td>
+            <td>9.18</td>
             <td>Computer Science</td>
             <td>
-                <a href="./edit-student.html">Edit</a>
+                <a href="./edit-student.html">Edit</a> </td><td>
                 <a href="./delete-student.html">Delete</a>
             </td>
         </tr>
+        <tr>
+            <td>Ramya</td>
+            <td>102</td>
+            <td>9.25</td>
+            <td>Machine learning</td>
+            <td>
+                <a href="./edit-student.html">Edit</a> </td><td>
+                <a href="./delete-student.html">Delete</a>
+            </td>
+        </tr>
+        <tr>
+            <td>Rishika</td>
+            <td>103</td>
+            <td>9.6</td>
+            <td>Data Science</td>
+            <td>
+                <a href="./edit-student.html">Edit</a> </td><td>
+                <a href="./delete-student.html">Delete</a>
+            </td>
+        </tr>
+        </tbody>
     </table>
 </body>
 </html>

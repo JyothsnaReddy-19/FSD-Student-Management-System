@@ -5,21 +5,104 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>register-page</title>
 </head>
+<style>
+    body
+    {
+        background-color:rgb(252, 252, 189);
+        text-align:center;
+    }
+    nav
+    {
+        background-color:black;
+         text-align:center;
+        padding:20px;
+        
+    }
+    nav a
+    {
+        color:white;
+        text-decoration:none;
+        margin-right:20px;
+        padding:15px;
+        
+    }
+    nav a:hover
+    {
+        color:yellowgreen;
+    }
+    h1{
+        text-align:center;
+         
+        margin-top:30px;
+    }
+    
+    form
+    {
+        text-align: center;
+        margin: 50px auto;
+        width: 400px;
+        border: 1px solid black;
+        border-radius: 5px;
+        box-shadow:0 0 5px rgba(0,0,0,0.3);
+         
+        padding: 50px;
+        background-color:antiquewhite;
+    }
+
+  input
+{
+    width: 200px;
+    padding: 10px;
+    margin: 5px;
+}
+
+  label
+{
+    display: inline-block;
+    width: 150px;
+    text-align: right;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+    button
+    {
+        background-color: rgb(99, 99, 218);
+        color: white;
+        padding: 5px 8px;
+        cursor: pointer;
+        margin-bottom: 10px;
+        border-radius: 3px;
+    }
+    button:hover{
+        background-color:rgb(41, 41, 199)
+    }
+    p
+    {
+        margin-top: 20px;
+    }
+
+
+</style>
 <body>
      <nav>
-        <a href="./index.html">About</a>
+        <a href="./index.html">Home</a>
         <a href="./login.html">Login</a>
         <a href="./register.html">Register</a>
     </nav>
+    <h1>Register for an account</h1>
     <form> 
-    <h2>Register for an account</h2>
-    <lable for="username">Username</lable>
+     
+    <label for="username">Username:</label>
     <input type="text" id="username" placeholder="Username" required><br><br>
-    <lable for="email">Email</lable>
+    <label for="email">Email:</label>
     <input type="email" id="email" placeholder="Enter your email" required><br><br>
-    <lable for="password">Password</lable>
+    <label for="password">Password:</label>
     <input type="password" id="password" placeholder="Password" required><br><br>
+    <label for="confirm_password">Confirm Password:</label>
+    <input type="password" id="confirm_password" placeholder="Confirm Password" required><br><br>
     <button type="submit">Register</button>
+    <hr>
     <p>Already have an account? <a href="login.html">Login</a></p>
     </form>
 </body>

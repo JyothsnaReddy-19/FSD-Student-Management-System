@@ -5,13 +5,84 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login page</title>
 </head>
+<style>
+    body
+    {
+        background-color:beige;
+        text-align:center;
+    }
+    nav
+    {
+        background-color:black;
+         text-align:center;
+        padding:20px;
+        
+    }
+    nav a
+    {
+        color:white;
+        text-decoration:none;
+        margin-right:20px;
+        padding:15px;
+        
+    }
+    nav a:hover
+    {
+        color:yellowgreen;
+    }
+    h1{
+        text-align:center;
+         
+        margin-top:30px;
+    }
+    
+    form
+    {
+        text-align: center;
+        margin: 50px auto;
+        width: 350px;
+        border: 1px solid black;
+        border-radius: 5px;
+        box-shadow:0 0 5px rgba(0,0,0,0.3);
+         
+        padding: 50px;
+        background-color:antiquewhite
+    }
+
+    input
+    {
+        padding: 10px;
+        width: 200px;
+        margin: 5px;
+        border: 1px solid black;
+    }
+
+    label
+    {
+         
+        width: 100px;
+        text-align: right;
+        margin-right: 10px;
+    }
+
+    button
+    {
+        background-color: blue;
+        color: white;
+        padding: 5px 8px;
+        cursor: pointer;
+        border-radius: 3px;
+    }
+
+
+</style>
 <body>
      <nav>
         <a href="./index.html">About</a>
         <a href="./login.html">Login</a>
         <a href="./register.html">Register</a>
     </nav>
-    <h2>Login to your account</h2>
+    <h1>Login to your account</h1>
     <form action="./dashboard.html">
     <label for="username">Username:</label>
     <input type="text" id="username" placeholder="Username" required><br><br>

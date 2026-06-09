@@ -3,120 +3,238 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<style>
+    <title>View Students</title>
+
+    <style>
+ 
+
+    *
+    {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
     body
     {
-        text-align:center;
+        background: linear-gradient(to right, #eef2ff, #f8fbff);
+        min-height: 100vh;
     }
+
     nav
     {
-        background-color:black;
-         text-align:center;
-        padding:20px;
-        
+        background-color: #111827;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
     }
+
     nav a
     {
-        color:white;
-        text-decoration:none;
-        margin-right:20px;
-        padding:15px;
-        text-decoration:underline;
-        text-decoration-color:yellowgreen;
-        
+        color: white;
+        text-decoration: none;
+        padding: 10px 18px;
+        border-radius: 6px;
+        transition: 0.3s;
+        font-size: 16px;
+        font-weight: bold;
     }
+
     nav a:hover
     {
-        color:yellowgreen;
+        background-color: #2563eb;
+        color: white;
     }
+
     h1
     {
-        margin-top:20px;
+        text-align: center;
+        margin-top: 40px;
+        color: #1e3a8a;
+        font-size: 36px;
     }
+
     table
     {
-        margin:20px auto;
-        border-collapse:collapse;
-        width:80%;
+        width: 90%;
+        margin: 40px auto;
+        border-collapse: collapse;
+        background-color: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     }
-    th,td
-    {
-        /* border:1px solid black; */
-        padding:10px;
-        text-align:center;
-        
-    }
-    thead
-    {
-        background-color:rgb(93, 220, 236);
-        color:black
 
-    }
-    tbody tr:nth-child(even)
+    thead tr:first-child
     {
-        background-color:rgb(196, 241, 220);
+        background-color: #2563eb;
+        color: white;
+        font-size: 20px;
     }
-    tbody tr:nth-child(odd)
+
+    thead tr:nth-child(2)
     {
-        background-color:rgb(233, 182, 152);
+        background-color: #dbeafe;
+        color: #111827;
     }
-</style>
+
+    th,
+    td
+    {
+        padding: 15px;
+        text-align: center;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    tbody tr
+    {
+        transition: 0.3s;
+    }
+
+    tbody tr:hover
+    {
+        background-color: #f3f4f6;
+    }
+
+    .edit-btn
+    {
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    .edit-btn:hover
+    {
+        background-color: #1d4ed8;
+    }
+
+    .delete-btn
+    {
+        background-color: #dc2626;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    .delete-btn:hover
+    {
+        background-color: #b91c1c;
+    }
+
+
+
+    </style>
+
+</head>
+
 <body>
+
     <nav>
         <a href="./dashboard.html">Dashboard</a>
         <a href="./add-student.html">Add Student</a>
         <a href="./view-students.html">View Students</a>
         <a href="./logout.html">Logout</a>
     </nav>
-    <h1>View Student details</h1>
+
+    <h1>View Student Details</h1>
+
     <table>
+
         <thead>
             <tr>
                 <th colspan="6">Student Records</th>
             </tr>
+
+            <tr>
+                <th>Name</th>
+                <th>Roll Number</th>
+                <th>CGPA</th>
+                <th>Branch</th>
+                <th colspan="2">Action</th>
+            </tr>
         </thead>
-        <tbody>
-        <tr>
-            <th>Name</th>
-            <th>Roll Number</th>
-            <th>CGPA</th>
-            <th>Branch</th>
-            <th colspan="2">action</th>
-            
-        </tr>
-        <tr>
-            <td>Jyo</td>
-            <td>101</td>
-            <td>9.18</td>
-            <td>Computer Science</td>
-            <td>
-                <a href="./edit-student.html">Edit</a> </td><td>
-                <a href="./delete-student.html">Delete</a>
-            </td>
-        </tr>
-        <tr>
-            <td>Ramya</td>
-            <td>102</td>
-            <td>9.25</td>
-            <td>Machine learning</td>
-            <td>
-                <a href="./edit-student.html">Edit</a> </td><td>
-                <a href="./delete-student.html">Delete</a>
-            </td>
-        </tr>
-        <tr>
-            <td>Rishika</td>
-            <td>103</td>
-            <td>9.6</td>
-            <td>Data Science</td>
-            <td>
-                <a href="./edit-student.html">Edit</a> </td><td>
-                <a href="./delete-student.html">Delete</a>
-            </td>
-        </tr>
+
+        <tbody id="studentTableBody">
+
         </tbody>
+
     </table>
+
+    <script>
+
+        let students = JSON.parse(localStorage.getItem("students")) || [];
+
+        let tableBody = document.getElementById("studentTableBody");
+
+        function displayStudents()
+        {
+            tableBody.innerHTML = "";
+
+            students.forEach(function(student, index)
+            {
+                tableBody.innerHTML += `
+                
+                <tr>
+
+                    <td>${student.name}</td>
+                    <td>${student.roll}</td>
+                    <td>${student.marks}</td>
+                    <td>${student.branch}</td>
+
+                    <td>
+                        <button class="edit-btn" onclick="editStudent(${index})">
+                            Edit
+                        </button>
+                    </td>
+
+                    <td>
+                        <button class="delete-btn" onclick="deleteStudent(${index})">
+                            Delete
+                        </button>
+                    </td>
+
+                </tr>
+
+                `;
+            });
+        }
+
+        function editStudent(index)
+        {
+            localStorage.setItem("editIndex", index);
+
+            window.location.href = "edit-student.html";
+        }
+
+        function deleteStudent(index)
+        {
+            let confirmDelete = confirm("Are you sure you want to delete?");
+
+            if(confirmDelete)
+            {
+                students.splice(index, 1);
+
+                localStorage.setItem("students", JSON.stringify(students));
+
+                displayStudents();
+            }
+        }
+
+        displayStudents();
+
+    </script>
+
 </body>
 </html>

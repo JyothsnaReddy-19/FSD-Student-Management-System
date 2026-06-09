@@ -3,53 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Dashboard</title>
+
+    <style>
+
+        body
+        {
+            background-color: rgb(255, 255, 255);
+            text-align: center;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        nav
+        {
+            background-color: black;
+            padding: 20px;
+        }
+
+        nav a
+        {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            padding: 15px;
+            font-size: 18px;
+        }
+
+        nav a:hover
+        {
+            color: yellowgreen;
+        }
+
+        h1
+        {
+            text-align: center;
+            text-decoration: underline;
+            color: rgb(111, 33, 255);
+            margin-top: 40px;
+        }
+
+        p
+        {
+            font-size: 20px;
+            color: gray;
+        }
+
+        .card-container
+        {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .card
+        {
+            width: 250px;
+            padding: 30px;
+            background-color: aliceblue;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px lightgray;
+        }
+
+        .card h2
+        {
+            color: darkblue;
+        }
+
+        .card p
+        {
+            font-size: 16px;
+            color: black;
+        }
+
+        .card a
+        {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: rgb(111, 33, 255);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .card a:hover
+        {
+            background-color: black;
+        }
+
+    </style>
 </head>
-<style>
-    body
-    {
-        background-color:rgb(255, 255, 255);
-        text-align:center;
-    }
-    nav
-    {
-        background-color:black;
-         text-align:center;
-        padding:20px;
-        
-    }
-    nav a
-    {
-        color:white;
-        text-decoration:none;
-        margin-right:20px;
-        padding:15px;
-        
-    }
-    nav a:hover
-    {
-        color:yellowgreen;
-    }
-    h1{
-        text-align:center;
-         text-decoration:underline;
-         color:rgb(111, 33, 255);
-        margin-top:30px;
-    }
-    p{
-        font-size: 18px;
-         
-    }
-</style>
+
 <body>
+
     <nav>
         <a href="./dashboard.html">Dashboard</a>
         <a href="./add-student.html">Add Student</a>
         <a href="./view-students.html">View Students</a>
         <a href="./logout.html">Logout</a>
     </nav>
+
     <hr>
+
     <h1>Welcome to the Dashboard</h1>
-    <p>please add the student infomation</p>
+
+    <p>Please add and manage student information</p>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h2>Add Student</h2>
+            <p>Add new student details like name, roll number, CGPA and branch.</p>
+            <a href="./add-student.html">Add Now</a>
+        </div>
+
+        <div class="card">
+            <h2>View Students</h2>
+            <p>View all stored student records from local storage.</p>
+            <a href="./view-students.html">View Now</a>
+        </div>
+
+    </div>
+
 </body>
 </html>

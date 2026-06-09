@@ -3,67 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<style>
-    body
-    {
-        background-color:rgb(234, 247, 236);
-        text-align:center;
-    }
-    h1
-    {
-        margin:30px;    
-    }
-    form
-    {
-        text-align:center;
-        margin: 50px auto;
-        width: 400px;
-        border: 1px solid black;
-        border-radius: 5px;
-        padding: 50px;
-        background-color:azure;
-    }
-    label
-    {
-        font-size: 18px;
-        width:150px;
-         
-        margin:5px;
-        display:inline-block;
-    }
-    input
-    {
-        padding: 10px;
-        width: 200px;
-        margin: 5px;
-        border: 1px solid black;
-    }
-    button
-    {
-        padding:5px;
-        width: 150px;
-        margin-top: 20px;
-        background-color: antiquewhite;
-    }
-    button:hover{
-        background-color:rgb(126, 126, 221)
-    }
+    <title>Edit Student</title>
+
+    <style>
+
+        body
+        {
+            background-color: rgb(234, 247, 236);
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        h1
+        {
+            margin: 30px;
+            color: darkblue;
+        }
+
+        form
+        {
+            text-align: center;
+            margin: 50px auto;
+            width: 400px;
+            border: 1px solid black;
+            border-radius: 5px;
+            padding: 50px;
+            background-color: azure;
+        }
+
+        label
+        {
+            font-size: 18px;
+            width: 150px;
+            margin: 5px;
+            display: inline-block;
+        }
+
+        input
+        {
+            padding: 10px;
+            width: 200px;
+            margin: 5px;
+            border: 1px solid black;
+        }
+
+        button
+        {
+            padding: 8px;
+            width: 150px;
+            margin-top: 20px;
+            background-color: antiquewhite;
+            cursor: pointer;
+            border: 1px solid black;
+        }
+
+        button:hover
+        {
+            background-color: rgb(126, 126, 221);
+            color: white;
+        }
+
     </style>
+
+</head>
+
 <body>
+
     <h1>Edit Student</h1>
-    <form>
+
+    <form id="editForm">
+
         <label for="name">Name:</label>
-        <input type="text" id="name" value="Jyo" required><br><br>
+        <input type="text" id="name" required>
+        <br><br>
+
         <label for="roll">Roll Number:</label>
-        <input type="text" id="roll" value="101" required><br><br>
+        <input type="text" id="roll" required>
+        <br><br>
+
         <label for="cgpa">CGPA:</label>
-        <input type="text" id="cgpa" value="90" required><br><br>
+        <input type="text" id="cgpa" required>
+        <br><br>
+
         <label for="branch">Branch:</label>
-        <input type="text" id="branch" value="Computer Science" required><br><br>
-        <button type="submit"><a href="./view-students.html">Update Student</a></button>
+        <input type="text" id="branch" required>
+        <br><br>
+
+        <button type="submit">Update Student</button>
 
     </form>
+
+    <script>
+
+        let students = JSON.parse(localStorage.getItem("students")) || [];
+
+        let editIndex = localStorage.getItem("editIndex");
+
+        // Display old data in input fields
+
+        document.getElementById("name").value = students[editIndex].name;
+        document.getElementById("roll").value = students[editIndex].roll;
+        document.getElementById("cgpa").value = students[editIndex].marks;
+        document.getElementById("branch").value = students[editIndex].branch;
+
+        // Update student data
+
+        let form = document.getElementById("editForm");
+
+        form.addEventListener("submit", function(event)
+        {
+            event.preventDefault();
+
+            students[editIndex] =
+            {
+                name: document.getElementById("name").value,
+                roll: document.getElementById("roll").value,
+                marks: document.getElementById("cgpa").value,
+                branch: document.getElementById("branch").value
+            };
+
+            localStorage.setItem("students", JSON.stringify(students));
+
+            alert("Student Updated Successfully");
+
+            window.location.href = "view-students.html";
+        });
+
+    </script>
+
 </body>
 </html>
